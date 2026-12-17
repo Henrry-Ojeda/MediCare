@@ -41,6 +41,7 @@
     - `ClinicInvitationsController.cs`: invitación con caducidad de 24h y doble confirmación (médico acepta → clínica confirma).
     - `DiagnosisPermissionsController.cs` + `PatientsController.cs`: endpoint `POST /api/diagnosis-permissions/handover` para traspaso de cartera con `CutoffDate` (y continuidad excepcional solo con `SUPERADMIN`).
     - `SubscriptionsController.cs` + `SaasSubscriptionView.tsx`: planes, cupos, activación de Plan Personal (`upgrade-personal`) y gestión de invitaciones 24h.
+- **Auditoría Global de Seguridad 7 Pilares (`2026-12-16`):** Verificados `0` secretos en frontend, BCrypt + `[EnableRateLimiting("login")]` + CORS estricto por `AllowedOrigins` en producción; agregadas cabeceras HTTP de seguridad completas en `Backend/MediCare.API/Program.cs` y `vercel.json` (`nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `HSTS` y `Permissions-Policy: microphone=(self), camera=(self), geolocation=()`).
 
 ## Comandos Clave de Verificación
 ```powershell
